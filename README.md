@@ -1,2 +1,51 @@
-# song-mood
-song mood identifier
+# Song Mood
+
+Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its raw audio.
+
+**Status:** data preparation is done and the baseline CNN can be trained.
+
+## How it works so far
+
+1. **Labels:** DEAM rates each song from 1 to 9 for valence (negative to positive) and arousal (quiet to energetic). Splitting both at 5 gives the four moods.
+2. **Split:** whole songs go to training (70%), validation (15%) or test (15%), with the same mood mix in each.
+3. **Spectrograms:** about 45 seconds from the middle of each song becomes a 128 x 960 Mel spectrogram.
+4. **Baseline CNN:** looks at pieces of about 6 seconds and predicts valence and arousal. A song's prediction is the average of its pieces, which is then turned into a mood.
+
+| Split | Calm | Happy | Intense | Sad | All |
+|---|---|---|---|---|---|
+| Train | 168 | 453 | 160 | 480 | 1,261 |
+| Validation | 36 | 97 | 34 | 103 | 270 |
+| Test | 36 | 97 | 35 | 103 | 271 |
+
+## Files
+
+| File | What it does |
+|---|---|
+| `song_mood/config.py` | Settings used everywhere |
+| `song_mood/labels.py` | Makes mood labels and the split |
+| `song_mood/audio.py` | Loads audio and makes spectrograms |
+| `song_mood/spectrograms.py` | Converts the whole dataset |
+| `song_mood/pieces.py` | Cuts spectrograms into short pieces |
+| `song_mood/model.py` | The CNN |
+| `song_mood/train.py` | Trains the CNN |
+| `song_mood/evaluate.py` | Predicts whole songs and scores them |
+| `notebooks/colab.ipynb` | Runs the project on Google Colab |
+| `tests/` | Automatic checks |
+
+## Run it
+
+You need Python 3.10 or newer and [ffmpeg](https://ffmpeg.org/).
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+python -m song_mood.labels --annotations path/to/DEAM_Annotations --data path/to/data
+python -m song_mood.spectrograms --audio path/to/audio --data path/to/data
+python -m song_mood.train --data path/to/data
+```
+
+The audio files must be named by song ID, such as `115.m4a`. We converted DEAM's MP3 files to mono 22,050 Hz `.m4a` to save space.
+
+## Data
+
+The songs, labels and spectrograms are not in this repository. Get the dataset from the [DEAM page](https://cvml.unige.ch/databases/DEAM/).
