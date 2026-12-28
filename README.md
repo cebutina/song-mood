@@ -2,7 +2,7 @@
 
 Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its raw audio.
 
-**Status:** data preparation is done and the baseline CNN is trained. We are comparing it with a pretrained model.
+**Status:** data preparation is done and the baseline CNN is trained and compared with a pretrained model. We are working on the two rare moods, Calm and Intense.
 
 ## How it works so far
 
@@ -23,6 +23,7 @@ Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its
 |---|---|---|---|---|
 | Always predict the average | 0.00 | 0.00 | 0.381 | 0.138 |
 | Baseline CNN | 0.537 | 0.605 | 0.663 | 0.469 |
+| CLAP + linear model | 0.344 | 0.339 | 0.626 | 0.467 |
 
 The test songs have not been used yet.
 
@@ -38,6 +39,7 @@ The test songs have not been used yet.
 | `song_mood/model.py` | The CNN |
 | `song_mood/train.py` | Trains the CNN |
 | `song_mood/pretrained.py` | Compares the CNN with a pretrained model (CLAP) |
+| `song_mood/experiment.py` | Tests whether balanced training helps rare moods |
 | `song_mood/evaluate.py` | Predicts whole songs and scores them |
 | `notebooks/colab.ipynb` | Runs the project on Google Colab |
 | `tests/` | Automatic checks |
@@ -52,6 +54,7 @@ python -m pytest
 python -m song_mood.labels --annotations path/to/DEAM_Annotations --data path/to/data
 python -m song_mood.spectrograms --audio path/to/audio --data path/to/data
 python -m song_mood.train --data path/to/data
+python -m song_mood.experiment --data path/to/data
 python -m song_mood.pretrained --audio path/to/audio --data path/to/data
 ```
 
