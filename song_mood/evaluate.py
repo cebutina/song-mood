@@ -1,6 +1,7 @@
 """Predict whole songs and score the predictions."""
 
 import numpy as np
+import pandas as pd
 import torch
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, r2_score
 
@@ -37,3 +38,14 @@ def score(true, predicted):
 
 def mean_squared_error(true, predicted):
     return float(np.mean((true - predicted) ** 2))
+
+
+def print_report(name, result, train_ratings, true_ratings):
+    """Print a model's scores next to a "model" that always predicts the average training ratings."""
+    guess = np.tile(train_ratings.mean(axis=0), (len(true_ratings), 1))
+    rows = ["valence_r2", "arousal_r2", "accuracy", "macro_f1"]
+    table = pd.DataFrame({"always average": score(true_ratings, guess), name: result}).loc[rows]
+    print("\nValidation songs:")
+    print(table.astype(float).round(3))
+    print("\nRows are the true mood, columns are the model's guess:")
+    print(pd.DataFrame(result["confusion"], index=MOODS, columns=MOODS))

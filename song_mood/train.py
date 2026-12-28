@@ -13,8 +13,8 @@ import pandas as pd
 import torch
 from torch import nn
 
-from song_mood.config import MOODS, NEUTRAL, SEED
-from song_mood.evaluate import mean_squared_error, predict_songs, score
+from song_mood.config import NEUTRAL, SEED
+from song_mood.evaluate import mean_squared_error, predict_songs, print_report, score
 from song_mood.model import MoodCNN
 from song_mood.pieces import muffle, random_pieces
 
@@ -84,15 +84,7 @@ def main():
               f"  val macro F1 {result['macro_f1']:.3f}{note}")
     pd.DataFrame(history).to_csv(args.data / "cnn_history.csv", index=False)
 
-    # A "model" that ignores the music and always predicts the average training ratings
-    guess = np.tile(train_ratings.mean(axis=0), (len(val_ratings), 1))
-    guess_result = score(val_ratings, guess)
-    names = ["valence_r2", "arousal_r2", "accuracy", "macro_f1"]
-    table = pd.DataFrame({"always average": guess_result, f"CNN (epoch {best_epoch})": best_result}).loc[names]
-    print("\nValidation songs:")
-    print(table.astype(float).round(3))
-    print("\nRows are the true mood, columns are the CNN's guess:")
-    print(pd.DataFrame(best_result["confusion"], index=MOODS, columns=MOODS))
+    print_report(f"CNN (epoch {best_epoch})", best_result, train_ratings, val_ratings)
     print("\nsaved", args.data / "cnn.pt")
 
 

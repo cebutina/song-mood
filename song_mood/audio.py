@@ -8,10 +8,10 @@ import numpy as np
 from song_mood.config import FRAMES, HOP, N_FFT, N_MELS, SAMPLE_RATE, TOP_DB
 
 
-def load_audio(path):
-    """Read any audio file as one mono channel at SAMPLE_RATE."""
+def load_audio(path, sample_rate=SAMPLE_RATE):
+    """Read any audio file as one mono channel."""
     command = ["ffmpeg", "-v", "error", "-i", str(path),
-               "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "f32le", "-"]
+               "-ac", "1", "-ar", str(sample_rate), "-f", "f32le", "-"]
     raw = subprocess.run(command, capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 

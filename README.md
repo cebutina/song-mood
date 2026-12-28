@@ -2,7 +2,7 @@
 
 Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its raw audio.
 
-**Status:** data preparation is done and the baseline CNN can be trained.
+**Status:** data preparation is done and the baseline CNN is trained. We are comparing it with a pretrained model.
 
 ## How it works so far
 
@@ -17,6 +17,15 @@ Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its
 | Validation | 36 | 97 | 34 | 103 | 270 |
 | Test | 36 | 97 | 35 | 103 | 271 |
 
+## Results on validation songs
+
+| Model | Valence R² | Arousal R² | Accuracy | Macro F1 |
+|---|---|---|---|---|
+| Always predict the average | 0.00 | 0.00 | 0.381 | 0.138 |
+| Baseline CNN | 0.537 | 0.605 | 0.663 | 0.469 |
+
+The test songs have not been used yet.
+
 ## Files
 
 | File | What it does |
@@ -28,6 +37,7 @@ Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its
 | `song_mood/pieces.py` | Cuts spectrograms into short pieces |
 | `song_mood/model.py` | The CNN |
 | `song_mood/train.py` | Trains the CNN |
+| `song_mood/pretrained.py` | Compares the CNN with a pretrained model (CLAP) |
 | `song_mood/evaluate.py` | Predicts whole songs and scores them |
 | `notebooks/colab.ipynb` | Runs the project on Google Colab |
 | `tests/` | Automatic checks |
@@ -42,6 +52,7 @@ python -m pytest
 python -m song_mood.labels --annotations path/to/DEAM_Annotations --data path/to/data
 python -m song_mood.spectrograms --audio path/to/audio --data path/to/data
 python -m song_mood.train --data path/to/data
+python -m song_mood.pretrained --audio path/to/audio --data path/to/data
 ```
 
 The audio files must be named by song ID, such as `115.m4a`. We converted DEAM's MP3 files to mono 22,050 Hz `.m4a` to save space.
