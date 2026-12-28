@@ -35,6 +35,17 @@ Guess how a song's mood (Happy, Sad, Calm or Intense) changes over time from its
 
 We use balanced training. Calm and Intense are still the hardest moods: most of these songs are missed.
 
+**Mood timeline** compared with people's half-second ratings, for songs where those ratings moved:
+
+| Songs | Rating | Songs with movement | Typical correlation | Right direction |
+|---|---|---|---|---|
+| 45-second clips | Valence | 45 | 0.39 | 67% |
+| 45-second clips | Arousal | 71 | 0.63 | 65% |
+| Full songs | Valence | 9 | -0.10 | 44% |
+| Full songs | Arousal | 12 | 0.48 | 83% |
+
+The timeline follows changes in energy fairly well. Changes in valence within a full song are not reliable.
+
 The test songs have not been used yet.
 
 ## Files
@@ -50,6 +61,7 @@ The test songs have not been used yet.
 | `song_mood/train.py` | Trains the CNN |
 | `song_mood/pretrained.py` | Compares the CNN with a pretrained model (CLAP) |
 | `song_mood/timeline.py` | Draws how a song's mood changes over time |
+| `song_mood/similar.py` | Finds the most similar songs in a library |
 | `song_mood/check_timeline.py` | Compares timelines with people's moment-by-moment ratings |
 | `song_mood/player.py` | Plays a song with a marker on its timeline, in a notebook |
 | `song_mood/experiment.py` | Tests whether balanced training helps rare moods |
@@ -69,6 +81,7 @@ python -m song_mood.spectrograms --audio path/to/audio --data path/to/data
 python -m song_mood.train --data path/to/data --balance
 python -m song_mood.timeline --song song.mp3 --model path/to/data/cnn_balanced.pt
 python -m song_mood.check_timeline --audio path/to/audio --data path/to/data
+python -m song_mood.similar --data path/to/data
 python -m song_mood.experiment --data path/to/data
 python -m song_mood.pretrained --audio path/to/audio --data path/to/data
 ```
