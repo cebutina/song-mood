@@ -50,6 +50,7 @@ The test songs have not been used yet.
 | `song_mood/train.py` | Trains the CNN |
 | `song_mood/pretrained.py` | Compares the CNN with a pretrained model (CLAP) |
 | `song_mood/timeline.py` | Draws how a song's mood changes over time |
+| `song_mood/check_timeline.py` | Compares timelines with people's moment-by-moment ratings |
 | `song_mood/player.py` | Plays a song with a marker on its timeline, in a notebook |
 | `song_mood/experiment.py` | Tests whether balanced training helps rare moods |
 | `song_mood/evaluate.py` | Predicts whole songs and scores them |
@@ -67,6 +68,7 @@ python -m song_mood.labels --annotations path/to/DEAM_Annotations --data path/to
 python -m song_mood.spectrograms --audio path/to/audio --data path/to/data
 python -m song_mood.train --data path/to/data --balance
 python -m song_mood.timeline --song song.mp3 --model path/to/data/cnn_balanced.pt
+python -m song_mood.check_timeline --audio path/to/audio --data path/to/data
 python -m song_mood.experiment --data path/to/data
 python -m song_mood.pretrained --audio path/to/audio --data path/to/data
 ```
