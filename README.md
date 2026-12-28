@@ -50,6 +50,7 @@ The test songs have not been used yet.
 | `song_mood/train.py` | Trains the CNN |
 | `song_mood/pretrained.py` | Compares the CNN with a pretrained model (CLAP) |
 | `song_mood/timeline.py` | Draws how a song's mood changes over time |
+| `song_mood/player.py` | Plays a song with a marker on its timeline, in a notebook |
 | `song_mood/experiment.py` | Tests whether balanced training helps rare moods |
 | `song_mood/evaluate.py` | Predicts whole songs and scores them |
 | `notebooks/colab.ipynb` | Runs the project on Google Colab |
