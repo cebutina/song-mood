@@ -1,0 +1,19 @@
+# Data stays in Google Drive, never in GitHub
+data/
+*.zip
+*.mp3
+*.m4a
+*.wav
+*.npy
+*.pt
+
+# Passwords and keys
+.env
+secrets.toml
+
+# Clutter
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
